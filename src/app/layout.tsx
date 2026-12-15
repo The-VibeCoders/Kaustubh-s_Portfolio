@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { ThemeProvider } from '../context/ThemeContext';
 
 export const viewport = {
   width: 'device-width',
@@ -8,17 +7,9 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'KD.dev | Kaustubh Divekar — Portfolio',
+  title: 'Kaustubh Divekar',
   description:
-    'KD.dev — Portfolio, developer products, and open-source work of Kaustubh Divekar (Data Analytics, AI/RAG Systems, and Software Engineering).',
-  keywords: [
-    'KD.dev',
-    'Kaustubh Divekar',
-    'Software Engineer',
-    'Data Analyst',
-    'Open Source',
-    'Portfolio',
-  ],
+    'Portfolio of Kaustubh Divekar — Data Analyst and Software Engineer building analytics systems, backend APIs, and practical AI tools.',
   authors: [{ name: 'Kaustubh Divekar' }],
 };
 
@@ -28,17 +19,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth" data-phosphor="green">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="antialiased selection:bg-emerald-500 selection:text-black">
-        <ThemeProvider>{children}</ThemeProvider>
+    <html lang="en" className="scroll-smooth">
+      <body className="bg-[#f7f6f2] text-[#262825] antialiased selection:bg-[#4a6b5d] selection:text-[#fcfbf8]">
+        {children}
       </body>
     </html>
   );

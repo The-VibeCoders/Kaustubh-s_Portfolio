@@ -1,48 +1,28 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
 import { skillCategories } from '../data/portfolioData';
 
 export const SkillsSection: React.FC = () => {
   return (
-    <section id="skills" className="py-16 border-t border-white/10 bg-black/20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="mb-8">
-          <p className="text-xs font-mono-tech pip-text-accent mb-1">02 · Skills</p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white">Technical Stack</h2>
-        </div>
+    <section id="skills" className="py-12 border-t border-[#e3e0d7] scroll-mt-16">
+      <h2 className="text-lg font-semibold text-[#262825] mb-5">Skills</h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {skillCategories.map((cat, idx) => (
-            <motion.div
-              key={cat.category}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: idx * 0.05 }}
-              className="hud-panel p-5 rounded-xl"
-            >
-              <h3 className="font-semibold text-white text-sm mb-3">{cat.category}</h3>
-
-              <div className="flex flex-wrap gap-1.5">
-                {cat.skills.map((skill) => (
-                  <span
-                    key={skill.name}
-                    className={`px-2.5 py-1 rounded text-xs ${
-                      skill.isPrimary
-                        ? 'pip-badge font-medium'
-                        : 'bg-white/5 text-slate-300 border border-white/5'
-                    }`}
-                  >
-                    {skill.name}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+      <dl className="divide-y divide-[#ebe8e0]">
+        {skillCategories.map((cat) => (
+          <div
+            key={cat.category}
+            className="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:gap-6"
+          >
+            <dt className="sm:w-44 shrink-0 text-sm font-medium text-[#262825]">
+              {cat.category}
+            </dt>
+            <dd className="text-sm text-[#575a54] mt-0.5 sm:mt-0">
+              {cat.skills.join(', ')}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 };

@@ -1,10 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { projects } from '../data/portfolioData';
 import { ProjectCategory } from '../types';
-import { Github, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 export const ProjectsSection: React.FC = () => {
   const [filter, setFilter] = useState<ProjectCategory>('all');
@@ -13,120 +12,74 @@ export const ProjectsSection: React.FC = () => {
     filter === 'all' ? true : project.category === filter
   );
 
+  const tabs: { id: ProjectCategory; label: string }[] = [
+    { id: 'all', label: 'All' },
+    { id: 'data', label: 'Data' },
+    { id: 'swe', label: 'Software & AI' },
+  ];
+
   return (
-    <section id="projects" className="py-16 border-t border-white/10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <p className="text-xs font-mono-tech pip-text-accent mb-1">05 · Projects</p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">Featured Work</h2>
-          </div>
+    <section id="projects" className="py-12 border-t border-[#e3e0d7] scroll-mt-16">
+      <div className="flex items-baseline justify-between gap-4 mb-6">
+        <h2 className="text-lg font-semibold text-[#262825]">Projects</h2>
 
-          <div className="flex flex-wrap gap-1.5">
+        <div className="flex items-center gap-4 text-sm">
+          {tabs.map((tab) => (
             <button
+              key={tab.id}
               type="button"
-              onClick={() => setFilter('all')}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
-                filter === 'all'
-                  ? 'pip-badge'
-                  : 'bg-white/5 text-slate-300 hover:text-white'
-              }`}
+              onClick={() => setFilter(tab.id)}
+              className={
+                filter === tab.id
+                  ? 'font-medium text-[#4a6b5d] underline decoration-[#4a6b5d] underline-offset-4'
+                  : 'text-[#73766e] hover:text-[#262825] transition-colors'
+              }
             >
-              All ({projects.length})
+              {tab.label}
             </button>
-            <button
-              type="button"
-              onClick={() => setFilter('data')}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
-                filter === 'data'
-                  ? 'pip-badge'
-                  : 'bg-white/5 text-slate-300 hover:text-white'
-              }`}
-            >
-              Data Analytics ({projects.filter((p) => p.category === 'data').length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setFilter('swe')}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
-                filter === 'swe'
-                  ? 'pip-badge'
-                  : 'bg-white/5 text-slate-300 hover:text-white'
-              }`}
-            >
-              Software &amp; AI ({projects.filter((p) => p.category === 'swe').length})
-            </button>
-          </div>
+          ))}
         </div>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
-            {displayedProjects.map((project) => (
-              <motion.div
-                key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.25 }}
-                className="hud-panel hud-panel-hover rounded-xl p-6 flex flex-col justify-between gap-5"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-mono-tech pip-text-accent">
-                      {project.category === 'data' ? 'Data Analytics' : 'Software & AI'}
-                    </span>
-                    {project.featured && (
-                      <span className="text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">
-                        Featured
-                      </span>
-                    )}
-                  </div>
+      <div className="divide-y divide-[#e3e0d7]">
+        {displayedProjects.map((project) => (
+          <div key={project.id} className="py-5 first:pt-0 last:pb-0">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-base font-medium text-[#262825]">{project.title}</h3>
 
-                  <h3 className="text-base font-bold text-white leading-snug">{project.title}</h3>
-                  <p className="text-xs text-slate-300 leading-relaxed">{project.description}</p>
-                </div>
+              <div className="flex items-center gap-4 text-sm shrink-0">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[#4a6b5d] hover:text-[#354f44] underline decoration-[#b8c9be] underline-offset-4 transition-colors"
+                  >
+                    <span>Live</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                )}
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[#575a54] hover:text-[#4a6b5d] underline decoration-[#c7c3b8] underline-offset-4 transition-colors"
+                >
+                  <span>Code</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
 
-                <div className="space-y-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.technologies.slice(0, 4).map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 rounded bg-white/5 text-[11px] font-mono-tech text-slate-300"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+            <p className="mt-1.5 text-sm text-[#575a54] leading-relaxed">
+              {project.description}
+            </p>
 
-                  <div className="flex items-center gap-2.5 pt-2 border-t border-white/10">
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-1 py-2 px-3 rounded-lg pip-btn-primary text-xs font-semibold transition-colors"
-                      >
-                        <span>Live Demo</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-colors"
-                    >
-                      <Github className="w-3.5 h-3.5" />
-                      <span>Code</span>
-                    </a>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
+            <p className="mt-2 text-xs text-[#6d7168]">
+              {project.technologies.join(' · ')}
+            </p>
+          </div>
+        ))}
       </div>
     </section>
   );

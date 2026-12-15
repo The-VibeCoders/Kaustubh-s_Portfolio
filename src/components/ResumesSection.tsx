@@ -1,60 +1,43 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
 import { resumeFiles } from '../data/portfolioData';
-import { Download, Eye } from 'lucide-react';
 
 export const ResumesSection: React.FC = () => {
   return (
-    <section id="resumes" className="py-16 border-t border-white/10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="mb-8">
-          <p className="text-xs font-mono-tech pip-text-accent mb-1">07 · Resumes</p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white">Download CV</h2>
-        </div>
+    <section id="resumes" className="py-12 border-t border-[#e3e0d7] scroll-mt-16">
+      <h2 className="text-lg font-semibold text-[#262825] mb-5">Resumes</h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
-          {resumeFiles.map((resume) => (
-            <motion.div
-              key={resume.track}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.35 }}
-              className="hud-panel hud-panel-hover p-6 rounded-xl flex flex-col justify-between gap-5"
-            >
-              <div className="space-y-2.5">
-                <span className="inline-block text-[11px] font-medium px-2.5 py-0.5 rounded pip-badge">
-                  {resume.badge}
-                </span>
-                <h3 className="text-base font-bold text-white">{resume.title}</h3>
-                <p className="text-xs text-slate-300 leading-relaxed">{resume.summary}</p>
-              </div>
+      <div className="divide-y divide-[#e3e0d7]">
+        {resumeFiles.map((resume) => (
+          <div
+            key={resume.track}
+            className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          >
+            <div>
+              <h3 className="text-base font-medium text-[#262825]">{resume.title}</h3>
+              <p className="text-sm text-[#575a54] mt-0.5">{resume.summary}</p>
+            </div>
 
-              <div className="flex items-center gap-2.5 pt-3 border-t border-white/10">
-                <a
-                  href={resume.downloadUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-white/5 hover:bg-white/10 text-white font-medium text-xs border border-white/10 transition-colors"
-                >
-                  <Eye className="w-3.5 h-3.5 pip-text-accent" />
-                  <span>Preview</span>
-                </a>
-
-                <a
-                  href={resume.downloadUrl}
-                  download={resume.filename}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg font-semibold text-xs pip-btn-primary transition-colors"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download</span>
-                </a>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+            <div className="flex items-center gap-4 text-sm shrink-0">
+              <a
+                href={resume.downloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#4a6b5d] hover:text-[#354f44] underline decoration-[#b8c9be] underline-offset-4 transition-colors"
+              >
+                Preview
+              </a>
+              <a
+                href={resume.downloadUrl}
+                download={resume.filename}
+                className="px-3.5 py-1.5 rounded-md bg-[#fcfbf8] border border-[#d8d4c9] text-[#262825] font-medium hover:border-[#4a6b5d]/60 hover:bg-[#efede6] transition-colors"
+              >
+                Download
+              </a>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

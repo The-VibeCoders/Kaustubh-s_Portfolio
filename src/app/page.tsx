@@ -3,30 +3,26 @@
 import React from 'react';
 import { Navbar } from '../components/Navbar';
 import { HeroSection } from '../components/HeroSection';
-import { AboutSection } from '../components/AboutSection';
-import { SkillsSection } from '../components/SkillsSection';
-import { ProductsSection } from '../components/ProductsSection';
-import { OpenSourceSection } from '../components/OpenSourceSection';
 import { ProjectsSection } from '../components/ProjectsSection';
 import { ExperienceSection } from '../components/ExperienceSection';
+import { SkillsSection } from '../components/SkillsSection';
 import { ResumesSection } from '../components/ResumesSection';
 import { ContactSection } from '../components/ContactSection';
 import { Footer } from '../components/Footer';
 
 export default function Home() {
   return (
-    <main className="min-h-screen relative text-slate-100 overflow-x-hidden">
+    <div className="min-h-screen bg-[#f7f6f2] text-[#262825]">
       <Navbar />
-      <HeroSection />
-      <AboutSection />
-      <SkillsSection />
-      <ProductsSection />
-      <OpenSourceSection />
-      <ProjectsSection />
-      <ExperienceSection />
-      <ResumesSection />
-      <ContactSection />
+      <main className="max-w-3xl mx-auto px-6">
+        <HeroSection />
+        <ProjectsSection />
+        <ExperienceSection />
+        <SkillsSection />
+        <ResumesSection />
+        <ContactSection />
+      </main>
       <Footer />
-    </main>
+    </div>
   );
 }
