@@ -1,6 +1,12 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import Script from "next/script";
 
+<Script
+  src="https://bots.myservice.com/static/widget.js"
+  data-key="pk_live_kddevio_xxxx"
+  strategy="afterInteractive"
+/>
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
