@@ -4,7 +4,7 @@ import Script from "next/script";
 
 <Script
   src="https://bots.myservice.com/static/widget.js"
-  data-key="pk_live_kddevio_xxxx"
+  data-key="pk_live_1iPT-RisN8sUo9BdTUzkyiRLJVdLbrJ3"
   strategy="afterInteractive"
 />
 export const viewport = {
